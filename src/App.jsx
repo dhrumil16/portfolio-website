@@ -10,15 +10,17 @@ import Contact from './components/Contact';
 
 function App() {
   return (
-    <div className="bg-dark min-h-screen text-white selection:bg-primary selection:text-white">
+    <div className="min-h-screen bg-page text-ink">
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Education />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
     </div>
   );
 }
