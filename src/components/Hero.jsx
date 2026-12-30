@@ -1,12 +1,29 @@
-import React from 'react';
+import React, { Component, Suspense, lazy } from 'react';
 import { ArrowRight, Download } from 'lucide-react';
 import profileImage from '../assets/profile.jpg';
 import resume from '../assets/Dhrumil_Patel_Resume.pdf';
+import Tilt from './Tilt';
+
+// Three.js loads after the text, so the headline is never waiting on it
+const MarketScene = lazy(() => import('./MarketScene'));
+
+// Without WebGL the hero keeps its text and photo, minus the chart
+class SceneBoundary extends Component {
+    state = { failed: false };
+
+    static getDerivedStateFromError() {
+        return { failed: true };
+    }
+
+    render() {
+        return this.state.failed ? null : this.props.children;
+    }
+}
 
 const Hero = () => (
-    <section id="home" className="px-6 py-12 md:py-24">
-        <div className="enter mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-            <div>
+    <section id="home" className="overflow-hidden px-6 py-12 md:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:min-h-[36rem] lg:grid-cols-[1fr_1.15fr]">
+            <div className="enter relative z-10">
                 <p className="mb-4 font-mono text-sm text-accent">Dhrumil Patel</p>
                 <h1 className="mb-6 text-4xl font-medium leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
                     I build frontends for trading and finance products
@@ -26,8 +43,17 @@ const Hero = () => (
                 </div>
             </div>
 
-            <img src={profileImage} alt="Dhrumil Patel" width="682" height="1024"
-                className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-top lg:justify-self-end" />
+            <div className="relative h-[19rem] sm:h-[30rem] lg:h-[36rem]">
+                <SceneBoundary>
+                    <Suspense fallback={null}>
+                        <MarketScene />
+                    </Suspense>
+                </SceneBoundary>
+                <Tilt className="absolute bottom-0 right-0 w-24 sm:w-44" strength={24}>
+                    <img src={profileImage} alt="Dhrumil Patel" width="682" height="1024"
+                        className="aspect-[4/5] w-full rounded-2xl border border-line object-cover object-top shadow-2xl" />
+                </Tilt>
+            </div>
         </div>
     </section>
 );

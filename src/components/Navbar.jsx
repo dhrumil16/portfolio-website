@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion as Motion, useScroll } from 'framer-motion';
 import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
 
 const navLinks = ['About', 'Skills', 'Experience', 'Projects', 'Contact'];
@@ -11,6 +12,8 @@ const socials = [
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+
+    const { scrollYProgress } = useScroll();
 
     const icons = socials.map((social) => (
         <a key={social.label} href={social.href} aria-label={social.label} target="_blank" rel="noopener noreferrer"
@@ -52,6 +55,7 @@ const Navbar = () => {
                     <div className="mt-2 flex gap-2 border-t border-line pt-3">{icons}</div>
                 </div>
             )}
+            <Motion.div aria-hidden="true" className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent" style={{ scaleX: scrollYProgress }} />
         </header>
     );
 };

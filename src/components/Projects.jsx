@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
+import { motion as Motion } from 'framer-motion';
 import { Section } from './Section';
+import Tilt from './Tilt';
 import urbanSync from '../assets/projects/urbansync.png';
 import tickets from '../assets/projects/tickets.png';
 import employees from '../assets/projects/ems.png';
@@ -38,12 +40,16 @@ const projects = [
 const link = 'inline-flex h-11 items-center gap-2 text-sm font-medium transition-colors';
 
 const Project = ({ project, lead }) => (
-    <article className={`border-t border-line pt-8 ${lead ? 'grid gap-6 md:col-span-2 lg:grid-cols-[1.6fr_1fr] lg:gap-8' : 'flex flex-col gap-6'}`}>
+    <Motion.article initial={{ opacity: 0, y: 48, rotateX: 12 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+        viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformPerspective: 1000 }} className={`border-t border-line pt-8 ${lead ? 'grid gap-6 md:col-span-2 lg:grid-cols-[1.6fr_1fr] lg:gap-8' : 'flex flex-col gap-6'}`}>
+        <Tilt className="self-start">
         <a href={project.live} target="_blank" rel="noopener noreferrer"
-            className="block self-start overflow-hidden rounded-xl border border-line transition-colors hover:border-muted">
+            className="block overflow-hidden rounded-xl border border-line transition-colors hover:border-muted">
             <img src={project.image} alt={`${project.title} screenshot`} width="1280" height="800" loading="lazy"
                 className="aspect-[16/10] w-full object-cover object-top" />
         </a>
+        </Tilt>
         <div className="flex flex-1 flex-col">
             <p className="mb-2 font-mono text-sm text-muted tabular-nums">{project.date}</p>
             <h3 className="mb-3 text-2xl font-medium">{project.title}</h3>
@@ -60,7 +66,7 @@ const Project = ({ project, lead }) => (
                 </a>
             </div>
         </div>
-    </article>
+    </Motion.article>
 );
 
 const Projects = () => (
